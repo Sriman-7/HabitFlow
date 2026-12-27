@@ -1,0 +1,45 @@
+{
+  "name": "habit-tracker",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.mjs",
+    "start": "node server.mjs",
+    "build": "vite build",
+    "desktop": "npm run build && node package-desktop.mjs",
+    "check": "tsc --noEmit --jsx react-jsx --module esnext --moduleResolution bundler --target es2023 --skipLibCheck --noImplicitAny false --types vite/client app.tsx",
+    "verify": "npm run check && npm run desktop && node desktop-test.mjs && node worker-test.mjs && node cloud-test.mjs && npm test",
+    "cloud": "vite build --mode cloud --outDir cloud-dist",
+    "cloud-desktop": "npm run cloud && node package-desktop.mjs --cloud"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/bebas-neue": "^6.0.0",
+    "@supabase/supabase-js": "^2.121.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "heic-to": "^1.6.7",
+    "lucide-react": "^1.96.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "web-push": "^4.0.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "bcryptjs": "^3.0.3",
+    "electron": "^45.8.2",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.6"
+  }
+}

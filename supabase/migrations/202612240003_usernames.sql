@@ -1,0 +1,15 @@
+begin;
+create function public.flow_handle(value text) returns text language sql immutable strict set search_path='' as $$select lower(trim(regexp_replace(normalize(value,NFKC),'[[:space:]]+',' ','g')))$$;
+create table public.flow_usernames(owner uuid primary key references auth.users(id) on delete cascade, username text not null, handle text generated always as (public.flow_handle(username)) stored unique, constraint valid_handle check(char_length(public.flow_handle(username)) between 1 and 60 and position('@' in public.flow_handle(username))=0));
+alter table public.flow_usernames enable row level security;
+revoke all on public.flow_usernames from public,anon,authenticated;
+grant select on public.flow_usernames to authenticated,service_role;
+create policy own_username on public.flow_usernames for select to authenticated using(owner=auth.uid());
+insert into public.flow_usernames(owner,username) select owner,trim(data->>'name') from public.flow_state where nullif(trim(data->>'name'),'') is not null;
+create function public.flow_claim_username() returns trigger language plpgsql security definer set search_path='' as $$begin insert into public.flow_usernames(owner,username) values(new.id,trim(new.raw_user_meta_data->>'username'));return new;end;$$;
+revoke execute on function public.flow_claim_username() from public,anon,authenticated;
+create trigger flow_on_signup after insert on auth.users for each row execute function public.flow_claim_username();
+create function public.flow_find_user(candidate text) returns uuid language sql stable set search_path='' as $$select owner from public.flow_usernames where handle=public.flow_handle(candidate)$$;
+revoke execute on function public.flow_find_user(text) from public,anon,authenticated;
+grant execute on function public.flow_find_user(text) to service_role;
+commit;

@@ -1,0 +1,776 @@
+main {
+  --bg: #eaf3ed;
+  --ink: #11271f;
+  --edge: #c9ded3;
+  --soft: #d5f0df;
+  --purple: #087549;
+  --muted: #50695c;
+  background:
+    radial-gradient(ellipse at 31% 0%, #23c78116, transparent 68%), var(--bg);
+}
+main.dark {
+  --bg: #06100f;
+  --ink: #f2faf5;
+  --card: #0e1d1a;
+  --edge: #29433b;
+  --soft: #1a372e;
+  --purple: #86f5b2;
+  --muted: #9bb5aa;
+}
+main:not(.fold) aside {
+  display: none;
+}
+.veil {
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 2;
+}
+main article {
+  margin: 0;
+}
+header.row {
+  height: 70px;
+  gap: 8px;
+  padding: 0 3%;
+  justify-content: flex-start;
+  background: transparent;
+  flex-wrap: nowrap;
+}
+.word {
+  font: 27px "Bebas Neue";
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.word svg {
+  color: var(--purple);
+  height: 25px;
+  width: 25px;
+}
+header nav,
+.steps,
+.choices,
+.timerBody,
+.waterBody,
+.dateBody,
+.cap,
+.taskLine,
+.todos form,
+.dots,
+.bars {
+  display: flex;
+  align-items: center;
+}
+header nav {
+  border-radius: 50px;
+  border: 1px solid var(--edge);
+  padding: 4px;
+  background: var(--card);
+  margin: auto;
+}
+header nav button {
+  border-radius: 30px;
+  padding: 8px 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+header nav .active {
+  background: var(--ink);
+  color: var(--bg);
+}
+header .profile {
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+header .profile span,
+header .profile > svg {
+  display: none;
+}
+header .profile i {
+  width: 33px;
+  height: 33px;
+  background: var(--soft);
+  color: var(--purple);
+}
+header time {
+  font: 13px monospace;
+  color: var(--muted);
+}
+main .primary,
+.brand i,
+.mint,
+.steps button:last-child,
+.choices button[aria-pressed="true"] {
+  background: linear-gradient(130deg, #acffce, #64e49c);
+  color: #062718;
+  box-shadow: 0 3px 16px #66efa329;
+}
+main .primary:hover,
+.mint:hover {
+  background: #bbffd1;
+  color: #052419;
+}
+header .primary {
+  font-size: 12px;
+  padding: 9px 12px;
+  border-radius: 22px;
+}
+main .content {
+  padding: 20px 3% 44px;
+  max-width: 1540px;
+}
+.board {
+  display: grid;
+  gap: 11px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 198px 172px 210px 154px;
+  grid-template-areas:
+    "dateBox dateBox dateBox dateBox brain brain brain brain brain topThree topThree topThree"
+    "todos todos todos todos waterBox waterBox sleepBox sleepBox sleepBox focusBox focusBox focusBox"
+    "todos todos todos todos habitsBox habitsBox habitsBox habitsBox readingBox readingBox feeling feeling"
+    "best best best best lineBox lineBox lineBox lineBox lineBox goalBox goalBox goalBox";
+}
+.pane,
+.weekScroll,
+.mind {
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #72ffc70a, transparent 70%), var(--card);
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+.pane {
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+}
+.cap {
+  font: bold 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  gap: 8px;
+  min-height: 24px;
+}
+.cap > svg {
+  padding: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  color: var(--purple);
+  background: var(--soft);
+}
+.cap span,
+.best button span,
+.taskList {
+  flex: 1;
+}
+.cap button,
+.cap small {
+  font: 11px "Inter Variable";
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 0;
+  gap: 4px;
+}
+.board small {
+  font-size: 11px;
+}
+.pane svg:not(.cap > svg) {
+  width: 16px;
+  height: 16px;
+}
+.dateBox,
+.goalBox {
+  background:
+    radial-gradient(ellipse at 75% 0%, #45be72aa, transparent 75%),
+    linear-gradient(125deg, #12352b, #166242);
+  color: white;
+  border-color: #438361;
+}
+.dateBox {
+  padding: 16px 21px;
+  font-size: 11px;
+}
+.dateBox .cap > svg {
+  color: white;
+  background: #ffffff20;
+}
+.dateBody,
+.timerBody,
+.choices,
+.bars {
+  justify-content: space-between;
+  flex: 1;
+}
+.dateBody > div {
+  font: clamp(68px, 6.5vw, 99px)/0.95 "Bebas Neue";
+  letter-spacing: -2px;
+}
+.dateBody em {
+  color: #94ffae;
+  font-style: normal;
+}
+.board .ring,
+.dial {
+  border-radius: 50%;
+  width: 82px;
+  height: 82px;
+  margin: 0;
+  padding: 4px;
+  flex-shrink: 0;
+}
+.board .ring span,
+.dial span {
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: #195439;
+  width: 100%;
+  height: 100%;
+  color: white;
+  font: 30px/1 "Bebas Neue";
+}
+.ring span small {
+  color: #ddffeb;
+  font: 10px "Inter Variable";
+}
+.track,
+.track div {
+  height: 5px;
+  border-radius: 9px;
+  background: #ffffff38;
+}
+.track div {
+  background: #b0ffbf;
+}
+.board textarea,
+.board input:not([type="checkbox"]) {
+  font: 13px/1.5 "Inter Variable";
+  background: #789c8712;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  color: inherit;
+  padding: 9px;
+  resize: none;
+  min-height: 0;
+  flex: 1;
+  min-width: 0;
+}
+.board ::placeholder {
+  color: var(--muted);
+}
+.mint {
+  border-radius: 40px;
+  align-self: end;
+  padding: 8px 17px;
+}
+.taskLine {
+  gap: 8px;
+}
+.taskLine button:first-child {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--muted);
+  padding: 0;
+  flex-shrink: 0;
+}
+.taskLine button:nth-child(2),
+.best button,
+.next {
+  flex: 1;
+  text-align: left;
+  justify-content: space-between;
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+.finished {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.placeholder {
+  justify-content: start;
+  color: var(--muted);
+  font-size: 12px;
+  padding-left: 0;
+}
+.todos form {
+  gap: 4px;
+}
+.next {
+  flex: none;
+  border-top: 1px solid var(--edge);
+  border-radius: 0;
+  padding-top: 15px;
+}
+.next span {
+  margin-left: auto;
+  color: var(--purple);
+}
+.waterBody {
+  gap: 10%;
+  justify-content: center;
+  flex: 1;
+}
+.pane b {
+  font: 39px/1 "Bebas Neue";
+}
+.dots {
+  gap: 3px;
+  margin: 5px 0 10px;
+}
+.dots span {
+  width: 5px;
+  height: 6px;
+  background: var(--edge);
+  border-radius: 5px;
+}
+.dots .lit,
+.bars span,
+.choices span {
+  background: var(--purple);
+}
+.steps {
+  gap: 6px;
+}
+.steps button,
+.choices button {
+  border-radius: 18px;
+  background: var(--soft);
+  padding: 0;
+  min-width: 29px;
+  height: 29px;
+  font-size: 17px;
+}
+.bars {
+  align-items: end;
+  font: 10px monospace;
+  text-align: center;
+  color: var(--muted);
+}
+.bars div {
+  width: 11%;
+}
+.bars span {
+  display: block;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+.dial span {
+  background: var(--card);
+  color: var(--ink);
+  font-size: 25px;
+}
+.timerBody > div + div {
+  width: 52%;
+}
+.timerBody button {
+  width: 100%;
+}
+.habitList {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+.board .habit {
+  padding: 3px 0;
+  gap: 5px;
+}
+.board .habit .tile {
+  display: none;
+}
+.board .habit .check {
+  order: -1;
+  width: 19px;
+  height: 19px;
+  border-width: 1px;
+}
+.board .habit button {
+  padding: 2px;
+}
+.board .detail small {
+  font-size: 10px;
+  margin: 0;
+}
+.board .readingBox input:not([type="checkbox"]) {
+  flex: none;
+  width: 100%;
+  border: 0;
+  padding: 5px;
+}
+.readingBox .steps {
+  margin-top: auto;
+}
+.readingBox button {
+  flex: 1;
+  font-size: 13px;
+}
+.choices {
+  gap: 3px;
+}
+.choices button {
+  border-radius: 7px;
+  min-width: 0;
+  flex: 1;
+}
+.choices span {
+  width: 5px;
+  border-radius: 3px;
+}
+.choices button[aria-pressed="true"] span {
+  background: #12462b;
+}
+.best {
+  gap: 4px;
+}
+.best button {
+  flex: none;
+  padding: 5px 0;
+}
+.goalBox button {
+  display: block;
+  text-align: left;
+  padding: 0;
+  color: white;
+  font-size: 12px;
+}
+.goalBox button:hover {
+  background: none;
+}
+.goalBox b {
+  display: block;
+  color: #b1ffc7;
+  margin: 8px 0;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  min-width: 1020px;
+}
+.columns > div {
+  border-right: 1px solid var(--edge);
+  min-width: 0;
+}
+.columns strong {
+  display: block;
+  padding: 14px;
+  background: var(--card);
+  position: sticky;
+  top: 0;
+}
+.current strong,
+.current .slot {
+  background: var(--soft);
+  color: var(--purple);
+}
+.weekScroll {
+  max-height: 77vh;
+  margin-top: 18px;
+}
+.slot {
+  border-top: 1px solid var(--edge);
+  padding: 5px;
+  min-height: 61px;
+}
+.slot > button {
+  justify-content: space-between;
+  color: var(--muted);
+  font: 11px monospace;
+  width: 100%;
+}
+.slot .taskLine {
+  font-size: 12px;
+  background: #45cf8738;
+  border-radius: 9px;
+  padding: 5px;
+  gap: 4px;
+}
+.slot .taskLine button:nth-child(2) {
+  display: block;
+}
+.mind {
+  height: 78vh;
+  position: relative;
+  background:
+    radial-gradient(circle, #28ba7740, transparent 70%),
+    radial-gradient(var(--edge) 1px, transparent 1px) 0 0/20px 20px,
+    var(--bg);
+}
+.mind > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--muted);
+  pointer-events: none;
+}
+.node,
+.hub,
+.emptyMap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+.node,
+.hub {
+  width: min(17vh, 16vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  padding: 16px;
+  overflow: auto;
+  scrollbar-width: none;
+  text-align: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: bold;
+}
+.node button {
+  font-size: 11px;
+  color: var(--purple);
+  padding: 1px;
+  overflow-wrap: anywhere;
+}
+.hub {
+  background: #eefff6;
+  box-shadow: 0 0 70px #8affb966;
+  color: #062b1d;
+  font: 26px "Bebas Neue";
+}
+.emptyMap {
+  top: 73%;
+}
+@media (max-width: 1140px) {
+  header nav button {
+    padding: 7px 11px;
+  }
+  header time {
+    display: none;
+  }
+  .pane {
+    padding: 12px;
+  }
+  .board {
+    gap: 8px;
+  }
+
+  .waterBody {
+    gap: 6px;
+  }
+}
+@media (max-width: 990px) {
+  header.row {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 4px;
+    padding: 8px 2%;
+    justify-content: space-between;
+  }
+  header nav {
+    order: 5;
+    width: 100%;
+    margin-top: 5px;
+  }
+  header nav button {
+    flex: 1;
+    padding: 7px 4px;
+  }
+  .word {
+    margin-right: auto;
+  }
+  .board {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: 190px 200px 165px 210px 165px 160px;
+    grid-template-areas:
+      "dateBox dateBox dateBox brain brain brain"
+      "todos todos todos topThree topThree topThree"
+      "waterBox waterBox sleepBox sleepBox focusBox focusBox"
+      "habitsBox habitsBox habitsBox habitsBox readingBox readingBox"
+      "feeling feeling best best best best"
+      "lineBox lineBox lineBox goalBox goalBox goalBox";
+  }
+  .node,
+  .hub {
+    width: 20vw;
+  }
+  .node {
+    font-size: 11px;
+  }
+}
+@media (max-width: 680px) {
+  .word {
+    font-size: 20px;
+  }
+  .word svg,
+  header .primary svg {
+    display: none;
+  }
+  header.row > button {
+    padding: 5px;
+    font-size: 11px;
+    min-height: 33px;
+  }
+  header nav button {
+    font-size: 12px;
+  }
+  main .content {
+    padding: 10px 10px 42px;
+  }
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 180px 228px 165px 180px 185px 185px 185px 155px;
+    grid-template-areas: "dateBox dateBox" "habitsBox habitsBox" "waterBox sleepBox" "todos todos" "brain topThree" "readingBox feeling" "focusBox best" "lineBox goalBox";
+  }
+  .cap {
+    font-size: 10px;
+    letter-spacing: 0.6px;
+    gap: 5px;
+  }
+  .brain small,
+  .lineBox .cap button {
+    display: none;
+  }
+  .dial {
+    width: 63px;
+    height: 63px;
+  }
+  .dial span {
+    font-size: 20px;
+  }
+  .timerBody button {
+    padding: 7px 2px;
+    font-size: 11px;
+  }
+  .board input,
+  .board textarea {
+    font-size: 16px !important;
+  }
+  .node,
+  .hub {
+    width: 27vw;
+    padding: 9px;
+  }
+  .hub {
+    font-size: 18px;
+  }
+  .node {
+    font-size: 10px;
+  }
+  .node button {
+    font-size: 10px;
+  }
+  .mind {
+    height: 70vh;
+  }
+  .board .habit .check {
+    width: 25px;
+    height: 25px;
+  }
+  .pane {
+    padding: 11px;
+  }
+  .board .readingBox input:not([type="checkbox"]) {
+    font-size: 13px !important;
+  }
+}
+@media (max-width: 370px) {
+  .word {
+    display: none;
+  }
+  .pane {
+    padding: 8px;
+  }
+  .timerBody {
+    flex-direction: column;
+  }
+  .timerBody > div + div {
+    display: flex;
+    width: 100%;
+  }
+}
+
+.board input.hours:not([type="checkbox"]) {
+  width: 63px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: 36px/1 "Bebas Neue" !important;
+  appearance: textfield;
+}
+.hours::-webkit-inner-spin-button {
+  appearance: none;
+}
+@media (max-width: 680px) {
+  header.row .primary {
+    font-size: 0;
+    gap: 0;
+    width: 33px;
+  }
+  header .primary svg {
+    display: block;
+  }
+  header.row nav {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .sleepBox .row {
+    gap: 0;
+  }
+  .board input.hours:not([type="checkbox"]) {
+    width: 43px;
+    font-size: 28px !important;
+  }
+}
+@media (max-width: 380px) {
+  header.row .word {
+    font-size: 17px;
+  }
+  .steps {
+    gap: 3px;
+  }
+  .steps button {
+    min-width: 25px;
+  }
+}
+.taskList {
+  min-height: 0;
+  overflow: auto;
+}
+.todos form,
+.todos .next {
+  flex-shrink: 0;
+}
+.sleepBox .row > div:first-child {
+  display: flex;
+  align-items: baseline;
+}
+.columns {
+  grid-template-rows: auto repeat(25, minmax(61px, auto));
+}
+.columns > div {
+  display: grid;
+  grid-row: 1/-1;
+  grid-template-rows: subgrid;
+}
+@media (max-width: 680px) {
+  .board {
+    grid-template-rows: 180px 228px 165px 265px 185px 185px 185px 165px;
+  }
+  .board input.hours:not([type="checkbox"]) {
+    width: 44px;
+  }
+}

@@ -1,0 +1,242 @@
+main {
+  --frost: #faffffae;
+  --rim: #ffffffde;
+  --shade: #305e6119;
+  --glint: #ffffffca;
+  background:
+    radial-gradient(ellipse at 18% 5%, #9ae6d3, transparent 50%),
+    radial-gradient(ellipse at 90% 49%, #afdbf4, transparent 62%), #e2f3ed;
+}
+main.dark {
+  --frost: #0d262abd;
+  --rim: #bfffff38;
+  --shade: #0004;
+  --glint: #eaffff42;
+  background:
+    radial-gradient(ellipse 58% 55% at 16% 7%, #116856, transparent 87%),
+    radial-gradient(ellipse 42% 65% at 96% 45%, #144f66, transparent),
+    radial-gradient(ellipse 55% 44% at 43% 96%, #164a3d, transparent), #040e17;
+}
+main :is(.pane, section, .weekScroll, header nav, dialog, aside) {
+  background:
+    linear-gradient(
+      142deg,
+      #ffffff10,
+      transparent 35%,
+      #acffeb06 75%,
+      #c9fff811
+    ),
+    var(--frost);
+  border: 1px solid var(--rim);
+  box-shadow:
+    inset 0 1px 1px var(--glint),
+    inset 1px 0 1px #ffffff0f,
+    inset 0 -1px 2px #ffffff18,
+    0 8px 24px var(--shade);
+}
+main :is(.pane, section, .weekScroll, dialog) {
+  border-radius: 22px;
+}
+main :is(dialog, aside) {
+  background-color: var(--card);
+}
+main .board :is(.dateBox, .goalBox) {
+  background:
+    radial-gradient(ellipse at 85% -20%, #9dffd377, transparent 65%),
+    linear-gradient(126deg, #0c443ee6, #14875cdd);
+  border-color: #bcffe670;
+}
+main .board .waterBox {
+  background:
+    radial-gradient(ellipse at 15% 95%, #31cde74a, transparent 70%),
+    var(--frost);
+}
+main :is(.primary, .mint, .steps button, .choices button, .cap > svg, .active) {
+  box-shadow:
+    inset 0 1px 1px #ffffff60,
+    inset 0 -2px 3px #00364e24,
+    0 3px 9px #031b2622;
+}
+main :is(.primary, .mint) {
+  background: linear-gradient(#ceffe6, #8bf6c2 46%, #6ce6ac);
+  border-radius: 24px;
+}
+main .board :is(textarea, input:not([type="checkbox"]):not(.hours)) {
+  border-radius: 13px;
+  box-shadow:
+    inset 0 2px 6px #001e2718,
+    0 1px 0 #ffffff24;
+}
+@media (min-width: 991px) and (pointer: fine) {
+  main :is(.pane, section, .weekScroll, header nav, dialog, aside) {
+    backdrop-filter: blur(15px) saturate(128%);
+  }
+}
+.mind {
+  container-type: size;
+}
+.board .ring {
+  background: #ffffff30;
+}
+.board .ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+}
+.board .ring circle {
+  stroke: #a5ffcd;
+  stroke-width: 4;
+  fill: none;
+  transition: stroke-dashoffset 0.5s ease-out;
+}
+.waterBody {
+  gap: clamp(7px, 1vw, 16px);
+}
+.tumbler {
+  width: clamp(42px, 5vw, 70px);
+  flex-shrink: 1;
+  min-width: 30px;
+}
+.board .tumbler svg {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+  max-height: 104px;
+  stroke-width: 1;
+}
+main:not(.dark) .tumbler {
+  background: radial-gradient(ellipse, #2388a977, transparent 73%);
+}
+.air {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ring circle {
+    animation: ringFill 0.56s ease-out backwards;
+  }
+  .fillLevel {
+    transition: transform 0.26s cubic-bezier(0.22, 0.7, 0.32, 1);
+  }
+  .waveFront {
+    animation: tide 1.4s linear infinite;
+  }
+
+  .air {
+    animation: fizz 0.86s ease-out forwards;
+  }
+}
+@keyframes ringFill {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes tide {
+  to {
+    transform: translateX(-72px);
+  }
+}
+@keyframes fizz {
+  10% {
+    opacity: 0.8;
+  }
+  to {
+    transform: translate(3px, -29px);
+    opacity: 0;
+  }
+}
+@media (max-width: 990px), (pointer: coarse) {
+  .content {
+    view-transition-name: none;
+  }
+  .mind::before,
+  .mind > .hub > svg,
+  .node > svg,
+  .mind > svg line,
+  .columns > div,
+  .bars span,
+  .taskLine,
+  .slot .taskLine {
+    animation: none;
+  }
+  .branches svg,
+  .node > svg {
+    filter: none;
+  }
+  .mind > .node,
+  .mind > svg {
+    animation-duration: 0.38s;
+  }
+  .tumbler {
+    width: 54px;
+  }
+  .board .pane,
+  main.dark .dateBox,
+  main.dark .goalBox {
+    animation: arrive 0.23s ease-out backwards;
+  }
+  .board .pane:nth-child(n + 5) {
+    animation: none;
+  }
+  .board .pane,
+  .board .habit,
+  header nav button {
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .waveFront {
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+  }
+  main .board .pane {
+    box-shadow:
+      inset 0 1px 1px var(--glint),
+      0 4px 10px var(--shade);
+  }
+  .board .pane,
+  .taskLine,
+  .columns > div,
+  .choices button,
+  .steps button {
+    touch-action: manipulation;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board .pane,
+  main.dark .dateBox,
+  main.dark .goalBox {
+    animation: none !important;
+  }
+}
+.linkedHabit small {
+  white-space: nowrap;
+}
+.linkedHabit[data-done="true"] > button:first-child {
+  background: var(--purple);
+  color: var(--bg);
+}
+@media (max-width: 680px) {
+  .linkedHabit button:nth-child(2) {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .linkedHabit button:first-child {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.board button.tumbler {
+  display: block;
+  padding: 0;
+  opacity: 1;
+  background-color: transparent;
+  touch-action: manipulation;
+  transition: none;
+  transform: none;
+}
+.board button.tumbler:hover {
+  background-color: transparent;
+}

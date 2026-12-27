@@ -1,0 +1,12 @@
+create extension if not exists pg_cron;
+create extension if not exists pg_net;
+create table public.flow_ticks(id uuid primary key default gen_random_uuid(),created timestamptz default now());
+alter table public.flow_ticks enable row level security;
+revoke all on public.flow_ticks from anon,authenticated;
+grant all on public.flow_ticks to service_role;
+create table public.flow_signing(id int primary key check(id=1),public_key text not null,private_key text not null);
+alter table public.flow_signing enable row level security;
+revoke all on public.flow_signing from anon,authenticated;
+grant select(public_key) on public.flow_signing to authenticated;
+create policy read_public_key on public.flow_signing for select to authenticated using(true);
+grant all on public.flow_signing to service_role;

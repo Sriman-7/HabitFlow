@@ -1,0 +1,562 @@
+/* The indicator travels behind the buttons without moving their hit areas. */
+header nav {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  position: relative;
+  isolation: isolate;
+}
+header nav::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 8px) / 6);
+  border-radius: 99px;
+  z-index: -1;
+  background: var(--ink);
+  transform: translateX(calc(var(--tab) * 100%));
+  opacity: 0;
+}
+header nav:has(.active)::before {
+  opacity: 1;
+}
+header nav .active {
+  background: transparent;
+}
+@supports not selector(:has(*)) {
+  header nav .active {
+    background: var(--ink);
+  }
+}
+@media (min-width: 991px) {
+  header nav button {
+    padding-inline: 13px;
+  }
+}
+@media (min-width: 991px) and (max-width: 1140px) {
+  header nav button {
+    padding-inline: 7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    --slide: cubic-bezier(0.2, 0.8, 0.22, 1);
+    --spring: cubic-bezier(0.19, 0.95, 0.35, 1.2);
+  }
+  header nav::before {
+    transition:
+      transform 0.35s var(--slide),
+      opacity 0.16s;
+  }
+  header nav button {
+    transition:
+      color 0.22s,
+      background-color 0.2s;
+  }
+  .content > h1,
+  .weekly,
+  .mind,
+  .content > .pair {
+    animation: arrive 0.29s var(--slide) backwards;
+  }
+  .pane {
+    animation: arrive 0.39s var(--slide) backwards;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .brain,
+  .topThree {
+    animation-delay: 40ms;
+  }
+  .todos,
+  .waterBox,
+  .sleepBox,
+  .focusBox {
+    animation-delay: 78ms;
+  }
+  .habitsBox,
+  .readingBox,
+  .feeling {
+    animation-delay: 110ms;
+  }
+  .best,
+  .lineBox,
+  .goalBox {
+    animation-delay: 142ms;
+  }
+  .track > div {
+    transform-origin: left;
+    animation: fillTrack 0.78s var(--slide) 0.1s backwards;
+  }
+  .bars span {
+    transform-origin: bottom;
+    animation: riseLevel 0.6s var(--slide) 0.12s backwards;
+    transition: height 0.46s var(--slide);
+  }
+
+  .dots .lit,
+  .choices button[aria-pressed="true"],
+  .waterBody b,
+  .readingBox b {
+    animation: bounceIn 0.3s var(--spring);
+  }
+  .waterBody b,
+  .readingBox b {
+    display: inline-block;
+  }
+  .check.ok svg,
+  .taskLine[data-done="true"] svg {
+    stroke-dasharray: 30;
+    animation: drawCheck 0.32s ease-out backwards;
+  }
+  .taskLine[data-done="true"] > button:first-child,
+  .check.ok {
+    animation: finish 0.45s var(--slide);
+  }
+  .taskLine {
+    animation: arrive 0.24s var(--slide) backwards;
+  }
+  .fold aside {
+    animation: drawer 0.28s var(--slide);
+  }
+  .veil,
+  dialog[open]::backdrop {
+    animation: appear 0.2s ease-out;
+  }
+  dialog[open] {
+    animation: openPanel 0.24s var(--slide);
+  }
+  .columns > div {
+    animation: arrive 0.32s var(--slide) backwards;
+  }
+  .columns > div:nth-child(2) {
+    animation-delay: 25ms;
+  }
+  .columns > div:nth-child(3) {
+    animation-delay: 50ms;
+  }
+  .columns > div:nth-child(4) {
+    animation-delay: 75ms;
+  }
+  .columns > div:nth-child(5) {
+    animation-delay: 100ms;
+  }
+  .columns > div:nth-child(6) {
+    animation-delay: 125ms;
+  }
+  .columns > div:nth-child(7) {
+    animation-delay: 150ms;
+  }
+  .slot .taskLine,
+  .node,
+  .hub {
+    transition:
+      box-shadow 0.22s,
+      border-color 0.22s,
+      background-color 0.22s;
+  }
+  .slot .taskLine:is(:hover, :focus-within, :active),
+  .node:is(:hover, :focus-within) {
+    box-shadow:
+      0 0 0 1px var(--purple),
+      0 0 25px #65ffab40;
+  }
+  .mind > .hub {
+    z-index: 2;
+    animation: ignite 0.69s var(--slide) backwards;
+  }
+  .mind > svg {
+    transform-origin: center;
+    animation: branch 0.52s var(--slide) backwards;
+  }
+  .mind > .node {
+    animation: unfold 0.56s var(--slide) backwards;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pane:hover {
+      border-color: color-mix(in srgb, var(--purple) 50%, var(--edge));
+      box-shadow: 0 5px 20px #0001;
+    }
+    .mint:hover,
+    .primary:hover {
+      box-shadow: 0 0 22px #62eb9d52;
+      translate: 0 -1px;
+    }
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+}
+@keyframes fillTrack {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes riseLevel {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes bounceIn {
+  from {
+    transform: scale(0.78);
+    opacity: 0.45;
+  }
+}
+@keyframes drawCheck {
+  from {
+    stroke-dashoffset: 30;
+  }
+}
+@keyframes finish {
+  0% {
+    transform: scale(0.85);
+    box-shadow: 0 0 0 0 #78efaf99;
+  }
+  42% {
+    transform: scale(1.15);
+  }
+  100% {
+    box-shadow: 0 0 0 10px #78efaf00;
+  }
+}
+@keyframes drawer {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes openPanel {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+@keyframes ignite {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+  55% {
+    box-shadow: 0 0 100px #8affb9aa;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+@keyframes unfold {
+  from {
+    transform: translate(
+        calc(-50% + var(--from-x, 0px)),
+        calc(-50% + var(--from-y, 0px))
+      )
+      scale(0.28);
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+  80% {
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+@keyframes branch {
+  from {
+    transform: scale(0.01);
+    opacity: 0;
+  }
+}
+
+.mind {
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 46% 54%, #28d98136, transparent 62%),
+    radial-gradient(var(--edge) 1px, transparent 1px) 0 0/19px 19px,
+    var(--bg);
+}
+.mind::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 70% 32%, #53fd952b, transparent 40%),
+    radial-gradient(ellipse at 20% 72%, #2ff7b921, transparent 45%);
+  z-index: -1;
+}
+.mind .node {
+  flex-direction: column;
+  overflow-wrap: anywhere;
+  box-shadow:
+    inset 0 0 23px #66fbaf19,
+    0 0 24px #54ffae28;
+  border-color: color-mix(in srgb, var(--purple) 65%, transparent);
+}
+.node small {
+  font-size: 11px;
+}
+.node > svg {
+  color: var(--purple);
+  filter: drop-shadow(0 0 6px #49ff99);
+}
+.mind .hub {
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.05;
+}
+.mind .hub:hover {
+  background: #eefff6;
+  color: #062b1d;
+}
+.backMap,
+.moreMap {
+  position: absolute;
+  z-index: 3;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 30px;
+}
+.backMap {
+  left: 14px;
+  top: 14px;
+}
+.moreMap {
+  bottom: 12px;
+  right: 12px;
+}
+.branches svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: var(--purple);
+  filter: drop-shadow(0 0 5px #50ff99);
+}
+.leaf {
+  position: absolute;
+  width: 24%;
+  max-width: 230px;
+  transform: translate(-50%, -50%);
+  border-radius: 22px;
+  background: var(--card);
+  border: 1px solid var(--purple);
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 0 25px #55ffaa30;
+  overflow-wrap: anywhere;
+  max-height: 16vh;
+  overflow: auto;
+  justify-content: safe center;
+  padding: 13px;
+}
+.leaf:hover {
+  box-shadow: 0 0 25px #55ffaa65;
+}
+.weekly .slot .taskLine {
+  gap: 2px;
+  padding: 4px;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.weekly .slot .grip {
+  touch-action: none;
+  cursor: grab;
+  color: var(--purple);
+  padding: 8px 3px;
+}
+.weekly .slot .taskLine button:nth-child(2) {
+  min-width: 0;
+  display: block;
+  flex: 1;
+  text-align: left;
+  padding: 4px;
+  overflow-wrap: anywhere;
+}
+.slot.dropHere,
+.floatingTask {
+  background: var(--soft);
+  box-shadow:
+    0 0 0 2px var(--purple) inset,
+    0 0 26px #65ffab99;
+}
+.floatingTask {
+  position: fixed;
+  z-index: 10;
+  border-radius: 10px;
+  pointer-events: none;
+  animation: none !important;
+  justify-content: space-evenly;
+  font-size: 12px;
+}
+.floatingTask button {
+  padding: 3px;
+  overflow-wrap: anywhere;
+}
+.board input.hours:not([type="checkbox"]) {
+  width: 2em;
+}
+@media (max-width: 680px) {
+  .leaf {
+    width: 29%;
+    font-size: 11px;
+    padding: 10px 4px;
+  }
+  .leaf small,
+  .node small {
+    font-size: 10px;
+  }
+  .mind .hub {
+    font-size: 16px;
+  }
+  .sleepBox .row {
+    flex-wrap: nowrap;
+  }
+  .board input.hours:not([type="checkbox"]) {
+    width: 1.65em;
+    font-size: 24px !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mind::before {
+    animation: drift 8s ease-in-out infinite alternate;
+  }
+  .mind > .node {
+    animation-duration: 0.8s;
+  }
+  .mind > .node.returnNode,
+  .mind.expanded > .hub {
+    animation: none;
+  }
+  .mind > .hub > svg,
+  .node > svg {
+    animation: beacon 2.1s ease-in-out infinite alternate;
+  }
+  .branches path {
+    stroke-dasharray: 1;
+    animation: trace 0.55s var(--slide) backwards;
+  }
+  .leaf {
+    animation: sprout 0.5s var(--spring) backwards;
+  }
+  .mind > svg line {
+    animation: signal 6s linear infinite;
+  }
+  .slot .taskLine {
+    animation: land 0.7s var(--slide) backwards;
+  }
+  .board .pane:focus-within {
+    border-color: var(--purple);
+    box-shadow: 0 0 22px #66ffab25;
+  }
+  main.dark .dateBox,
+  main.dark .goalBox {
+    background-size: 160% 155%;
+    animation:
+      arrive 0.52s var(--slide) backwards,
+      shimmer 6s ease-in-out infinite alternate;
+  }
+  .content {
+    view-transition-name: planner;
+  }
+  ::view-transition-group(planner) {
+    animation-duration: 0.4s;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  ::view-transition-old(planner) {
+    animation: depart 0.27s ease-in both;
+  }
+  ::view-transition-new(planner) {
+    animation: enterView 0.44s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  ::view-transition-old(root) {
+    animation: none;
+    opacity: 0;
+  }
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  ::view-transition {
+    pointer-events: none;
+  }
+}
+@keyframes land {
+  from {
+    box-shadow: 0 0 30px #47ff88;
+    background: #76ffa981;
+    translate: 0 -9px;
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sprout {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translate(9%, -6%) scale(1.2);
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: 100% 85%;
+  }
+}
+@keyframes signal {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+@keyframes beacon {
+  to {
+    filter: drop-shadow(0 0 10px #84ffba);
+    scale: 1.14;
+  }
+}
+@keyframes depart {
+  to {
+    opacity: 0;
+    transform: scale(0.95) translateY(-14px);
+  }
+}
+@keyframes enterView {
+  from {
+    opacity: 0;
+    transform: scale(1.04) translateY(18px);
+  }
+}
+.mind button:is(.node, .hub, .leaf):active {
+  transform: translate(-50%, -50%) scale(0.97);
+}
+.mind button.node {
+  transition:
+    box-shadow 0.22s,
+    border-color 0.22s,
+    background-color 0.22s;
+}
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    view-transition-name: none !important;
+  }
+}
